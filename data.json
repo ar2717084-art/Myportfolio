@@ -1,0 +1,26 @@
+{
+    "about_me": {
+        "text": "I am Muhammad Rehman, passionate about AI, ML, and Web Development."
+    },
+    "skills": [
+        {
+            "title": "Python",
+            "description": "Flask, API, Automation",
+            "icon": "fa-brands fa-python"
+        }
+    ],
+    "projects": [
+        {
+            "title": "BMI Calculator",
+            "description": "Machine Learning BMI calculator project.",
+            "github": "https://github.com/ar2717084-art/BMI-Calculator",
+            "icon": "fa-solid fa-calculator"
+        },
+        {
+            "title": "AI Chatbot",
+            "description": "AI chatbot web application.",
+            "github": "https://github.com/ar2717084-art/Chatbot-AI",
+            "icon": "fa-solid fa-robot"
+        }
+    ]
+}
