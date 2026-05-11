@@ -7,6 +7,21 @@
             "title": "Python",
             "description": "Flask, API, Automation",
             "icon": "fa-brands fa-python"
+        },
+        {
+            "title": "web development",
+            "description": "web development",
+            "icon": "uses a system of CSS classes to define the style and the specific icon you want to display."
+        },
+        {
+            "title": "c++",
+            "description": "c++",
+            "icon": ""
+        },
+        {
+            "title": "java",
+            "description": "focuses on simplicity and platform independence",
+            "icon": "java"
         }
     ],
     "projects": [

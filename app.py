@@ -8,9 +8,10 @@ import os
 
 app = Flask(__name__)
 
+# SECRET KEY FIX
 app.secret_key = os.environ.get(
     "SECRET_KEY",
-    "rehman-secret-key-2026"
+    "rehman-super-secret-2026"
 )
 
 # =========================
@@ -20,8 +21,6 @@ app.secret_key = os.environ.get(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DATA_FILE = os.path.join(BASE_DIR, "data.json")
-SETTINGS_FILE = os.path.join(BASE_DIR, "settings.json")
-
 
 # =========================
 # DEFAULT DATA
@@ -35,10 +34,11 @@ DEFAULT_DATA = {
     "projects": []
 }
 
-DEFAULT_SETTINGS = {
-    "admin_password": "503090Cycle@"
-}
+# =========================
+# ADMIN PASSWORD
+# =========================
 
+ADMIN_PASSWORD = "503090Cycle@"
 
 # =========================
 # HELPERS
@@ -46,17 +46,10 @@ DEFAULT_SETTINGS = {
 
 def ensure_files():
 
-    # Create data.json
     if not os.path.exists(DATA_FILE):
 
         with open(DATA_FILE, "w") as f:
             json.dump(DEFAULT_DATA, f, indent=4)
-
-    # Create settings.json
-    if not os.path.exists(SETTINGS_FILE):
-
-        with open(SETTINGS_FILE, "w") as f:
-            json.dump(DEFAULT_SETTINGS, f, indent=4)
 
 
 def load_data():
@@ -86,35 +79,6 @@ def save_data(data):
 
         print("DATA SAVE ERROR:", e)
 
-
-def load_settings():
-
-    ensure_files()
-
-    try:
-
-        with open(SETTINGS_FILE, "r") as f:
-            return json.load(f)
-
-    except Exception as e:
-
-        print("SETTINGS LOAD ERROR:", e)
-
-        return DEFAULT_SETTINGS
-
-
-def save_settings(settings):
-
-    try:
-
-        with open(SETTINGS_FILE, "w") as f:
-            json.dump(settings, f, indent=4)
-
-    except Exception as e:
-
-        print("SETTINGS SAVE ERROR:", e)
-
-
 # =========================
 # PUBLIC ROUTES
 # =========================
@@ -129,12 +93,17 @@ def home():
         data=data
     )
 
+# =========================
+# CONTACT FORM
+# =========================
 
 @app.route("/send-message", methods=["POST"])
 def send_message():
 
     name = request.form.get("name", "").strip()
+
     email = request.form.get("email", "").strip()
+
     message = request.form.get("message", "").strip()
 
     print("\n========== NEW MESSAGE ==========")
@@ -145,7 +114,6 @@ def send_message():
 
     return redirect("/#contact")
 
-
 # =========================
 # ADMIN LOGIN
 # =========================
@@ -153,11 +121,12 @@ def send_message():
 @app.route("/admin-login", methods=["POST"])
 def admin_login():
 
-    settings = load_settings()
+    password = request.form.get(
+        "password",
+        ""
+    ).strip()
 
-    password = request.form.get("password", "").strip()
-
-    if password == settings["admin_password"]:
+    if password == ADMIN_PASSWORD:
 
         session["admin"] = True
 
@@ -165,6 +134,9 @@ def admin_login():
 
     return redirect("/admin")
 
+# =========================
+# LOGOUT
+# =========================
 
 @app.route("/logout")
 def logout():
@@ -172,7 +144,6 @@ def logout():
     session.clear()
 
     return redirect("/")
-
 
 # =========================
 # ADMIN PANEL
@@ -191,39 +162,6 @@ def admin():
         "admin.html",
         data=data
     )
-
-
-# =========================
-# CHANGE PASSWORD
-# =========================
-
-@app.route("/change-password", methods=["POST"])
-def change_password():
-
-    if not session.get("admin"):
-
-        return redirect("/admin")
-
-    settings = load_settings()
-
-    old_password = request.form.get(
-        "old_password",
-        ""
-    ).strip()
-
-    new_password = request.form.get(
-        "new_password",
-        ""
-    ).strip()
-
-    if old_password == settings["admin_password"]:
-
-        settings["admin_password"] = new_password
-
-        save_settings(settings)
-
-    return redirect("/admin")
-
 
 # =========================
 # UPDATE ABOUT
@@ -248,7 +186,6 @@ def update_about():
     save_data(data)
 
     return redirect("/admin")
-
 
 # =========================
 # ADD SKILL
@@ -290,7 +227,6 @@ def add_skill():
 
     return redirect("/admin")
 
-
 # =========================
 # DELETE SKILL
 # =========================
@@ -311,7 +247,6 @@ def delete_skill(index):
         save_data(data)
 
     return redirect("/admin")
-
 
 # =========================
 # ADD PROJECT
@@ -359,7 +294,6 @@ def add_project():
 
     return redirect("/admin")
 
-
 # =========================
 # DELETE PROJECT
 # =========================
@@ -381,7 +315,6 @@ def delete_project(index):
 
     return redirect("/admin")
 
-
 # =========================
 # ERROR HANDLER
 # =========================
@@ -389,8 +322,12 @@ def delete_project(index):
 @app.errorhandler(404)
 def page_not_found(error):
 
-    return render_template("index.html"), 404
+    data = load_data()
 
+    return render_template(
+        "index.html",
+        data=data
+    ), 404
 
 # =========================
 # MAIN
