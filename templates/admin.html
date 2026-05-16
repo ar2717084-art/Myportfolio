@@ -4,117 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | Rehman Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
         :root{
-            --bg:#0a0a12;
-            --surface:#111120;
-            --border:rgba(255,255,255,0.08);
-            --cyan:#00f5ff;
-            --purple:#8b5cf6;
-            --text:#e2e8f0;
-            --muted:#64748b;
+            --bg:#04040f;
+            --surface:#0a0a1a;
+            --surface2:#0f0f23;
+            --border:rgba(255,255,255,0.07);
+            --cyan:#00e5ff;
+            --purple:#7c3aed;
+            --purple2:#a855f7;
+            --text:#e8edf5;
+            --muted:#5a6a82;
+            --grad:linear-gradient(135deg,#00e5ff,#a855f7);
         }
-        body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+        body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+        /* LAYOUT */
+        .admin-layout{display:flex;min-height:100vh;}
 
         /* SIDEBAR */
-        .admin-layout{display:flex;min-height:100vh;}
-        .sidebar{width:260px;background:var(--surface);border-right:1px solid var(--border);padding:2rem 1.5rem;display:flex;flex-direction:column;position:fixed;height:100vh;overflow-y:auto;}
-        .sidebar-logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem;}
-        .sidebar-sub{color:var(--muted);font-size:.8rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
-        .nav-section{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.75rem;margin-top:1.5rem;}
-        .sidebar-nav a{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:10px;color:var(--text);text-decoration:none;font-size:.9rem;transition:.2s;margin-bottom:.25rem;}
-        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(0,245,255,0.08);color:var(--cyan);}
-        .sidebar-nav a i{width:16px;text-align:center;}
+        .sidebar{
+            width:250px;background:var(--surface);
+            border-right:1px solid var(--border);
+            padding:2rem 1.25rem;
+            display:flex;flex-direction:column;
+            position:fixed;height:100vh;overflow-y:auto;
+        }
+        .sidebar-logo{
+            font-family:'DM Serif Display',serif;
+            font-size:1.7rem;font-weight:400;
+            background:var(--grad);-webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:.2rem;
+        }
+        .sidebar-sub{color:var(--muted);font-size:.78rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+        .nav-section{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:1.5rem 0 .6rem;}
+        .sidebar-nav a{
+            display:flex;align-items:center;gap:.7rem;
+            padding:.7rem .9rem;border-radius:9px;
+            color:var(--text);text-decoration:none;font-size:.87rem;
+            transition:.2s;margin-bottom:.2rem;
+        }
+        .sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(0,229,255,0.08);color:var(--cyan);}
+        .sidebar-nav a i{width:16px;text-align:center;color:var(--muted);}
+        .sidebar-nav a:hover i,.sidebar-nav a.active i{color:var(--cyan);}
         .sidebar-bottom{margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--border);}
-        .sidebar-bottom a{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:10px;color:#ef4444;text-decoration:none;font-size:.9rem;transition:.2s;}
-        .sidebar-bottom a:hover{background:rgba(239,68,68,0.1);}
+        .sidebar-bottom a{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border-radius:9px;color:#f87171;text-decoration:none;font-size:.87rem;transition:.2s;}
+        .sidebar-bottom a:hover{background:rgba(248,113,113,0.08);}
 
         /* MAIN */
-        .admin-main{margin-left:260px;flex:1;padding:2rem;}
+        .admin-main{margin-left:250px;flex:1;padding:2rem 2.5rem;}
         .page-header{margin-bottom:2rem;}
-        .page-header h1{font-family:'Syne',sans-serif;font-size:1.8rem;}
-        .page-header p{color:var(--muted);font-size:.9rem;}
+        .page-header h1{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:400;display:flex;align-items:center;gap:.75rem;}
+        .page-header p{color:var(--muted);font-size:.87rem;margin-top:.3rem;}
+
+        /* STATS */
+        .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
+        .stat-box{
+            background:var(--surface);border:1px solid var(--border);border-radius:14px;
+            padding:1.4rem;text-align:center;
+            transition:.3s;position:relative;overflow:hidden;
+        }
+        .stat-box::before{
+            content:'';position:absolute;top:0;left:0;right:0;height:2px;
+            background:var(--grad);opacity:0;transition:.3s;
+        }
+        .stat-box:hover::before{opacity:1;}
+        .stat-box .num{
+            font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;
+            background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .stat-box .lbl{color:var(--muted);font-size:.78rem;margin-top:.2rem;}
 
         /* CARDS */
-        .admin-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin-bottom:1.5rem;transition:.3s;}
-        .admin-card:hover{border-color:rgba(0,245,255,0.2);}
+        .admin-card{
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:16px;padding:1.75rem;margin-bottom:1.5rem;
+            transition:.3s;
+        }
+        .admin-card:hover{border-color:rgba(0,229,255,0.15);}
         .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
-        .card-title{font-size:1rem;font-weight:600;display:flex;align-items:center;gap:.6rem;}
+        .card-title{font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:.6rem;color:white;}
         .card-title i{color:var(--cyan);}
 
         /* FORM ELEMENTS */
-        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
         .form-group{margin-bottom:1rem;}
-        label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.05em;}
-        input,textarea,select{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.9rem;transition:.2s;outline:none;}
-        input:focus,textarea:focus{border-color:var(--cyan);background:rgba(0,245,255,0.04);}
-        textarea{resize:vertical;min-height:100px;}
+        label.field-label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.07em;}
+        input,textarea,select{
+            width:100%;background:rgba(255,255,255,0.04);
+            border:1px solid var(--border);border-radius:9px;
+            padding:.72rem 1rem;color:var(--text);
+            font-family:'Outfit',sans-serif;font-size:.88rem;
+            transition:.2s;outline:none;
+        }
+        input:focus,textarea:focus{border-color:var(--cyan);background:rgba(0,229,255,0.04);}
+        textarea{resize:vertical;min-height:90px;}
 
         /* BUTTONS */
-        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:'Space Grotesk',sans-serif;}
-        .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:white;}
-        .btn-primary:hover{opacity:.85;transform:translateY(-2px);}
-        .btn-danger{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.2);}
-        .btn-danger:hover{background:rgba(239,68,68,0.2);}
-        .btn-sm{padding:.45rem .9rem;font-size:.8rem;}
-
-        /* ITEMS LIST */
-        .items-list{display:flex;flex-direction:column;gap:.75rem;}
-        .item-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;transition:.2s;}
-        .item-row:hover{border-color:rgba(0,245,255,0.2);background:rgba(0,245,255,0.03);}
-        .item-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(0,245,255,0.15),rgba(139,92,246,0.15));display:flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0;}
-        .item-info{flex:1;}
-        .item-title{font-weight:600;font-size:.9rem;margin-bottom:.2rem;}
-        .item-desc{color:var(--muted);font-size:.8rem;}
-        .item-actions{display:flex;gap:.5rem;align-items:center;}
-
-        /* STATS */
-        .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
-        .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;text-align:center;}
-        .stat-box .num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-        .stat-box .lbl{color:var(--muted);font-size:.8rem;}
-
-        /* ALERT */
-        .alert{padding:.9rem 1.25rem;border-radius:10px;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;font-size:.9rem;}
-        .alert-success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#86efac;}
-
-        /* MODAL OVERLAY */
-        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;}
-        .modal-overlay.open{display:flex;}
-        .modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2rem;width:100%;max-width:500px;position:relative;}
-        .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
-        .modal-header h3{font-family:'Syne',sans-serif;font-size:1.2rem;}
-        .modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;transition:.2s;}
-        .modal-close:hover{color:var(--text);}
-
-        /* ICON PREVIEW */
-        .icon-preview{display:flex;align-items:center;gap:.75rem;margin-top:.5rem;padding:.75rem;background:rgba(255,255,255,0.04);border-radius:10px;}
-        .icon-preview i{font-size:1.5rem;color:var(--cyan);}
-        .icon-preview span{font-size:.85rem;color:var(--muted);}
-
-        /* TABS */
-        .tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;background:rgba(255,255,255,0.04);padding:.4rem;border-radius:12px;width:fit-content;}
-        .tab{padding:.5rem 1.25rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--muted);transition:.2s;border:none;background:none;font-family:'Space Grotesk',sans-serif;}
-        .tab.active{background:linear-gradient(135deg,var(--cyan),var(--purple));color:white;}
+        .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.3rem;border-radius:9px;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:'Outfit',sans-serif;}
+        .btn-primary{background:var(--grad);color:white;box-shadow:0 4px 15px rgba(0,229,255,0.2);}
+        .btn-primary:hover{opacity:.88;transform:translateY(-2px);}
+        .btn-danger{background:rgba(248,113,113,0.08);color:#f87171;border:1px solid rgba(248,113,113,0.2);}
+        .btn-danger:hover{background:rgba(248,113,113,0.15);}
+        .btn-sm{padding:.4rem .85rem;font-size:.78rem;}
 
         /* BADGE */
-        .badge{display:inline-flex;align-items:center;padding:.2rem .65rem;border-radius:20px;font-size:.7rem;font-weight:600;}
-        .badge-cyan{background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.2);}
+        .badge{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:20px;font-size:.68rem;font-weight:600;}
+        .badge-cyan{background:rgba(0,229,255,0.08);color:var(--cyan);border:1px solid rgba(0,229,255,0.18);}
+        .badge-admin{background:rgba(168,85,247,0.12);color:var(--purple2);border:1px solid rgba(168,85,247,0.2);font-size:.72rem;padding:.25rem .7rem;}
+
+        /* ITEMS LIST */
+        .items-list{display:flex;flex-direction:column;gap:.7rem;}
+        .item-row{
+            display:flex;align-items:center;gap:1rem;
+            padding:.9rem 1.1rem;
+            background:rgba(255,255,255,0.025);border:1px solid var(--border);
+            border-radius:11px;transition:.2s;
+        }
+        .item-row:hover{border-color:rgba(0,229,255,0.18);background:rgba(0,229,255,0.025);}
+        .item-icon{
+            width:40px;height:40px;border-radius:10px;
+            background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(168,85,247,0.12));
+            display:flex;align-items:center;justify-content:center;
+            color:var(--cyan);flex-shrink:0;font-size:1.1rem;
+        }
+        .item-info{flex:1;min-width:0;}
+        .item-title{font-weight:600;font-size:.88rem;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .item-desc{color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .item-actions{display:flex;gap:.4rem;align-items:center;flex-shrink:0;}
+
+        /* MODAL */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+        .modal-overlay.open{display:flex;}
+        .modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;width:100%;max-width:480px;position:relative;max-height:90vh;overflow-y:auto;}
+        .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+        .modal-header h3{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;}
+        .modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:.3rem;border-radius:6px;transition:.2s;}
+        .modal-close:hover{color:var(--text);background:rgba(255,255,255,0.06);}
+
+        /* ICON PREVIEW */
+        .icon-preview{display:flex;align-items:center;gap:.75rem;margin-top:.5rem;padding:.7rem 1rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;}
+        .icon-preview i{font-size:1.4rem;color:var(--cyan);}
+        .icon-preview span{font-size:.8rem;color:var(--muted);}
+
+        /* EMPTY STATE */
+        .empty-state{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem;}
+        .empty-state i{font-size:2.5rem;color:rgba(255,255,255,0.07);display:block;margin-bottom:1rem;}
 
         /* RESPONSIVE */
         @media(max-width:768px){
             .sidebar{display:none;}
-            .admin-main{margin-left:0;}
-            .form-row{grid-template-columns:1fr;}
+            .admin-main{margin-left:0;padding:1.5rem;}
+            .stats-row{grid-template-columns:1fr 1fr;}
+        }
+        @media(max-width:480px){
             .stats-row{grid-template-columns:1fr;}
         }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar{width:5px;}
+        ::-webkit-scrollbar-track{background:transparent;}
+        ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:5px;}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,0.3);}
     </style>
 </head>
 <body>
-
 <div class="admin-layout">
 
     <!-- SIDEBAR -->
@@ -122,7 +180,7 @@
         <div class="sidebar-logo">Rehman.</div>
         <div class="sidebar-sub">Admin Dashboard</div>
 
-        <div class="nav-section">Navigation</div>
+        <div class="nav-section">Panel</div>
         <nav class="sidebar-nav">
             <a href="#about-section" class="active"><i class="fa-solid fa-user"></i> About Me</a>
             <a href="#skills-section"><i class="fa-solid fa-bolt"></i> Skills</a>
@@ -135,11 +193,12 @@
         </div>
     </aside>
 
-    <!-- MAIN -->
+    <!-- MAIN CONTENT -->
     <main class="admin-main">
+
         <div class="page-header">
-            <h1>Dashboard <span class="badge badge-cyan">Admin</span></h1>
-            <p>Manage your portfolio content from here.</p>
+            <h1>Dashboard <span class="badge badge-admin">Admin</span></h1>
+            <p>Manage your portfolio content here.</p>
         </div>
 
         <!-- STATS -->
@@ -158,14 +217,14 @@
             </div>
         </div>
 
-        <!-- ABOUT SECTION -->
+        <!-- ABOUT -->
         <div class="admin-card" id="about-section">
             <div class="card-header">
                 <div class="card-title"><i class="fa-solid fa-user"></i> About Me</div>
             </div>
             <form action="/update-about" method="POST">
                 <div class="form-group">
-                    <label>About Text</label>
+                    <label class="field-label">About Text</label>
                     <textarea name="about" rows="5">{{ data.about_me.text }}</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">
@@ -174,11 +233,14 @@
             </form>
         </div>
 
-        <!-- SKILLS SECTION -->
+        <!-- SKILLS -->
         <div class="admin-card" id="skills-section">
             <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-bolt"></i> Skills <span class="badge badge-cyan">{{ data.skills|length }}</span></div>
-                <button class="btn btn-primary btn-sm" onclick="openModal('skillModal')">
+                <div class="card-title">
+                    <i class="fa-solid fa-bolt"></i> Skills
+                    <span class="badge badge-cyan">{{ data.skills|length }}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openAddSkill()">
                     <i class="fa-solid fa-plus"></i> Add Skill
                 </button>
             </div>
@@ -186,31 +248,55 @@
             <div class="items-list">
                 {% for skill in data.skills %}
                 <div class="item-row">
-                    <div class="item-icon"><i class="{{ skill.icon }}"></i></div>
+                    <div class="item-icon">
+                        {% set icon = skill.icon | lower %}
+                        {% if 'python' in icon %}<i class="devicon-python-plain colored"></i>
+                        {% elif 'tensorflow' in icon %}<i class="devicon-tensorflow-original colored"></i>
+                        {% elif 'java' in icon and 'script' not in icon %}<i class="devicon-java-plain colored"></i>
+                        {% elif 'javascript' in icon or 'js' in icon %}<i class="devicon-javascript-plain colored"></i>
+                        {% elif 'html' in icon %}<i class="devicon-html5-plain colored"></i>
+                        {% elif 'css' in icon %}<i class="devicon-css3-plain colored"></i>
+                        {% elif 'react' in icon %}<i class="devicon-react-original colored"></i>
+                        {% elif 'flask' in icon %}<i class="devicon-flask-original colored"></i>
+                        {% elif 'c++' in skill.title | lower or 'cpp' in icon %}<i class="devicon-cplusplus-plain colored"></i>
+                        {% elif 'web' in skill.title | lower %}<i class="devicon-html5-plain colored"></i>
+                        {% elif 'git' in icon %}<i class="devicon-git-plain colored"></i>
+                        {% elif skill.icon and 'fa-' in skill.icon %}<i class="{{ skill.icon }}"></i>
+                        {% else %}<i class="fa-solid fa-code"></i>
+                        {% endif %}
+                    </div>
                     <div class="item-info">
                         <div class="item-title">{{ skill.title }}</div>
                         <div class="item-desc">{{ skill.description }}</div>
                     </div>
                     <div class="item-actions">
-                        <button class="btn btn-primary btn-sm" onclick="openEditSkill({{ loop.index0 }}, '{{ skill.title }}', '{{ skill.description }}', '{{ skill.icon }}')">
+                        <button class="btn btn-primary btn-sm"
+                            onclick="openEditSkill({{ loop.index0 }}, {{ skill.title | tojson }}, {{ skill.description | tojson }}, {{ skill.icon | tojson }})">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <a href="/delete-skill/{{ loop.index0 }}" class="btn btn-danger btn-sm" onclick="return confirm('Delete this skill?')">
+                        <a href="/delete-skill/{{ loop.index0 }}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this skill?')">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </div>
                 </div>
                 {% else %}
-                <p style="color:var(--muted);text-align:center;padding:2rem">No skills added yet. Click "Add Skill" to begin.</p>
+                <div class="empty-state">
+                    <i class="fa-solid fa-bolt"></i>
+                    No skills added yet. Click "Add Skill" to begin.
+                </div>
                 {% endfor %}
             </div>
         </div>
 
-        <!-- PROJECTS SECTION -->
+        <!-- PROJECTS -->
         <div class="admin-card" id="projects-section">
             <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-folder-open"></i> Projects <span class="badge badge-cyan">{{ data.projects|length }}</span></div>
-                <button class="btn btn-primary btn-sm" onclick="openModal('projectModal')">
+                <div class="card-title">
+                    <i class="fa-solid fa-folder-open"></i> Projects
+                    <span class="badge badge-cyan">{{ data.projects|length }}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openAddProject()">
                     <i class="fa-solid fa-plus"></i> Add Project
                 </button>
             </div>
@@ -218,27 +304,30 @@
             <div class="items-list">
                 {% for project in data.projects %}
                 <div class="item-row">
-                    <div class="item-icon"><i class="{{ project.icon }}"></i></div>
+                    <div class="item-icon">
+                        {% if project.icon and 'fa-' in project.icon %}<i class="{{ project.icon }}"></i>
+                        {% else %}<i class="fa-solid fa-folder"></i>{% endif %}
+                    </div>
                     <div class="item-info">
                         <div class="item-title">{{ project.title }}</div>
                         <div class="item-desc">{{ project.description }}</div>
-                        {% if project.github %}
-                        <a href="{{ project.github }}" target="_blank" style="color:var(--cyan);font-size:.75rem;">
-                            <i class="fa-brands fa-github"></i> {{ project.github[:40] }}...
-                        </a>
-                        {% endif %}
                     </div>
                     <div class="item-actions">
-                        <button class="btn btn-primary btn-sm" onclick="openEditProject({{ loop.index0 }}, '{{ project.title }}', '{{ project.description }}', '{{ project.github }}', '{{ project.icon }}')">
+                        <button class="btn btn-primary btn-sm"
+                            onclick="openEditProject({{ loop.index0 }}, {{ project.title | tojson }}, {{ project.description | tojson }}, {{ project.github | tojson }}, {{ project.icon | tojson }})">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <a href="/delete-project/{{ loop.index0 }}" class="btn btn-danger btn-sm" onclick="return confirm('Delete this project?')">
+                        <a href="/delete-project/{{ loop.index0 }}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this project?')">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </div>
                 </div>
                 {% else %}
-                <p style="color:var(--muted);text-align:center;padding:2rem">No projects added yet. Click "Add Project" to begin.</p>
+                <div class="empty-state">
+                    <i class="fa-solid fa-folder-open"></i>
+                    No projects added yet. Click "Add Project" to begin.
+                </div>
                 {% endfor %}
             </div>
         </div>
@@ -246,7 +335,7 @@
     </main>
 </div>
 
-<!-- ADD SKILL MODAL -->
+<!-- SKILL MODAL -->
 <div class="modal-overlay" id="skillModal">
     <div class="modal">
         <div class="modal-header">
@@ -254,31 +343,31 @@
             <button class="modal-close" onclick="closeModal('skillModal')"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <form id="skillForm" action="/add-skill" method="POST">
-            <input type="hidden" name="skill_index" id="skillIndex" value="">
             <div class="form-group">
-                <label>Skill Title</label>
+                <label class="field-label">Skill Title</label>
                 <input type="text" name="title" id="skillTitle" placeholder="e.g. Python" required>
             </div>
             <div class="form-group">
-                <label>Description</label>
+                <label class="field-label">Description</label>
                 <input type="text" name="description" id="skillDesc" placeholder="e.g. Flask, APIs, Automation">
             </div>
             <div class="form-group">
-                <label>Font Awesome Icon Class</label>
-                <input type="text" name="icon" id="skillIcon" placeholder="fa-brands fa-python" oninput="previewIcon(this.value,'skillIconPreview')">
+                <label class="field-label">Font Awesome Icon Class</label>
+                <input type="text" name="icon" id="skillIcon" placeholder="fa-brands fa-python"
+                    oninput="previewIcon(this.value,'skillIconPreview')">
                 <div class="icon-preview">
                     <i id="skillIconPreview" class="fa-brands fa-python"></i>
-                    <span>Icon preview (use Font Awesome classes)</span>
+                    <span>Use Font Awesome classes — or leave blank for auto icon</span>
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
                 <i class="fa-solid fa-floppy-disk"></i> Save Skill
             </button>
         </form>
     </div>
 </div>
 
-<!-- ADD PROJECT MODAL -->
+<!-- PROJECT MODAL -->
 <div class="modal-overlay" id="projectModal">
     <div class="modal">
         <div class="modal-header">
@@ -286,28 +375,28 @@
             <button class="modal-close" onclick="closeModal('projectModal')"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <form id="projectForm" action="/add-project" method="POST">
-            <input type="hidden" name="project_index" id="projectIndex" value="">
             <div class="form-group">
-                <label>Project Title</label>
+                <label class="field-label">Project Title</label>
                 <input type="text" name="title" id="projectTitle" placeholder="e.g. House Price Prediction" required>
             </div>
             <div class="form-group">
-                <label>Description</label>
+                <label class="field-label">Description</label>
                 <textarea name="description" id="projectDesc" placeholder="Brief description of the project..."></textarea>
             </div>
             <div class="form-group">
-                <label>GitHub URL</label>
+                <label class="field-label">GitHub URL</label>
                 <input type="url" name="github" id="projectGithub" placeholder="https://github.com/...">
             </div>
             <div class="form-group">
-                <label>Font Awesome Icon Class</label>
-                <input type="text" name="icon" id="projectIcon" placeholder="fa-solid fa-house" oninput="previewIcon(this.value,'projectIconPreview')">
+                <label class="field-label">Icon Class (Font Awesome)</label>
+                <input type="text" name="icon" id="projectIcon" placeholder="fa-solid fa-house"
+                    oninput="previewIcon(this.value,'projectIconPreview')">
                 <div class="icon-preview">
-                    <i id="projectIconPreview" class="fa-solid fa-house"></i>
+                    <i id="projectIconPreview" class="fa-solid fa-folder"></i>
                     <span>Icon preview</span>
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
                 <i class="fa-solid fa-floppy-disk"></i> Save Project
             </button>
         </form>
@@ -318,42 +407,57 @@
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 
-// Close on outside click
-document.querySelectorAll('.modal-overlay').forEach(overlay=>{
-    overlay.addEventListener('click',function(e){
-        if(e.target===this) this.classList.remove('open');
-    });
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+    o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
 });
 
-function previewIcon(cls,previewId){
-    const el = document.getElementById(previewId);
-    el.className = cls;
+function previewIcon(cls,id){
+    if(cls.trim()) document.getElementById(id).className=cls;
 }
 
-function openEditSkill(index, title, description, icon){
-    document.getElementById('skillModalTitle').textContent = 'Edit Skill';
-    document.getElementById('skillForm').action = '/update-skill/' + index;
-    document.getElementById('skillIndex').value = index;
-    document.getElementById('skillTitle').value = title;
-    document.getElementById('skillDesc').value = description;
-    document.getElementById('skillIcon').value = icon;
-    document.getElementById('skillIconPreview').className = icon;
+function openAddSkill(){
+    document.getElementById('skillModalTitle').textContent='Add New Skill';
+    document.getElementById('skillForm').action='/add-skill';
+    document.getElementById('skillTitle').value='';
+    document.getElementById('skillDesc').value='';
+    document.getElementById('skillIcon').value='';
+    document.getElementById('skillIconPreview').className='fa-brands fa-python';
     openModal('skillModal');
 }
 
-function openEditProject(index, title, description, github, icon){
-    document.getElementById('projectModalTitle').textContent = 'Edit Project';
-    document.getElementById('projectForm').action = '/update-project/' + index;
-    document.getElementById('projectIndex').value = index;
-    document.getElementById('projectTitle').value = title;
-    document.getElementById('projectDesc').value = description;
-    document.getElementById('projectGithub').value = github;
-    document.getElementById('projectIcon').value = icon;
-    document.getElementById('projectIconPreview').className = icon;
+function openEditSkill(index,title,description,icon){
+    document.getElementById('skillModalTitle').textContent='Edit Skill';
+    document.getElementById('skillForm').action='/update-skill/'+index;
+    document.getElementById('skillTitle').value=title;
+    document.getElementById('skillDesc').value=description;
+    document.getElementById('skillIcon').value=icon;
+    document.getElementById('skillIconPreview').className=icon||'fa-solid fa-code';
+    openModal('skillModal');
+}
+
+function openAddProject(){
+    document.getElementById('projectModalTitle').textContent='Add New Project';
+    document.getElementById('projectForm').action='/add-project';
+    document.getElementById('projectTitle').value='';
+    document.getElementById('projectDesc').value='';
+    document.getElementById('projectGithub').value='';
+    document.getElementById('projectIcon').value='';
+    document.getElementById('projectIconPreview').className='fa-solid fa-folder';
     openModal('projectModal');
 }
 
-// Sidebar link highlighting
+function openEditProject(index,title,description,github,icon){
+    document.getElementById('projectModalTitle').textContent='Edit Project';
+    document.getElementById('projectForm').action='/update-project/'+index;
+    document.getElementById('projectTitle').value=title;
+    document.getElementById('projectDesc').value=description;
+    document.getElementById('projectGithub').value=github;
+    document.getElementById('projectIcon').value=icon;
+    document.getElementById('projectIconPreview').className=icon||'fa-solid fa-folder';
+    openModal('projectModal');
+}
+
+// Sidebar active state
 document.querySelectorAll('.sidebar-nav a').forEach(link=>{
     link.addEventListener('click',function(){
         document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('active'));
