@@ -36,6 +36,12 @@
             "description": "AI chatbot web application.",
             "github": "https://github.com/ar2717084-art/Chatbot-AI",
             "icon": "fa-solid fa-robot"
+        },
+        {
+            "title": "Myportfolio",
+            "description": "Technologies Used\r\nPython\r\nHTML5\r\nCSS3\r\nJavaScript",
+            "github": "https://github.com/ar2717084-art/Myportfolio",
+            "icon": "fa-solid fa-laptop-code"
         }
     ]
 }
