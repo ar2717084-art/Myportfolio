@@ -22,6 +22,16 @@
             "title": "java",
             "description": "focuses on simplicity and platform independence",
             "icon": "java"
+        },
+        {
+            "title": "Power Bi",
+            "description": "Interactive Dashboards,  Reports generatiob,Data Modeling and Transformation",
+            "icon": ""
+        },
+        {
+            "title": "Sql",
+            "description": "Proficient in writing SQL queries to retrieve, filter, join, update, and analyze data from relational databases. Experienced with database design, data manipulation, and reporting.",
+            "icon": ""
         }
     ],
     "projects": [
