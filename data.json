@@ -1,57 +1,57 @@
 {
-    "about_me": {
-        "text": "I am Muhammad Rehman, passionate about AI, ML, and Web Development."
+  "about_me": {
+    "text": "I am Muhammad Rehman, passionate about AI, ML, and Web Development."
+  },
+  "skills": [
+    {
+      "title": "Python",
+      "description": "Flask, API, Automation",
+      "icon": "devicon-python-plain"
     },
-    "skills": [
-        {
-            "title": "Python",
-            "description": "Flask, API, Automation",
-            "icon": "fa-brands fa-python"
-        },
-        {
-            "title": "web development",
-            "description": "web development",
-            "icon": "uses a system of CSS classes to define the style and the specific icon you want to display."
-        },
-        {
-            "title": "c++",
-            "description": "c++",
-            "icon": ""
-        },
-        {
-            "title": "java",
-            "description": "focuses on simplicity and platform independence",
-            "icon": "java"
-        },
-        {
-            "title": "Power Bi",
-            "description": "Interactive Dashboards,  Reports generatiob,Data Modeling and Transformation",
-            "icon": ""
-        },
-        {
-            "title": "Sql",
-            "description": "Proficient in writing SQL queries to retrieve, filter, join, update, and analyze data from relational databases. Experienced with database design, data manipulation, and reporting.",
-            "icon": ""
-        }
-    ],
-    "projects": [
-        {
-            "title": "BMI Calculator",
-            "description": "Machine Learning BMI calculator project.",
-            "github": "https://github.com/ar2717084-art/BMI-Calculator",
-            "icon": "fa-solid fa-calculator"
-        },
-        {
-            "title": "AI Chatbot",
-            "description": "AI chatbot web application.",
-            "github": "https://github.com/ar2717084-art/Chatbot-AI",
-            "icon": "fa-solid fa-robot"
-        },
-        {
-            "title": "Myportfolio",
-            "description": "Technologies Used\r\nPython\r\nHTML5\r\nCSS3\r\nJavaScript",
-            "github": "https://github.com/ar2717084-art/Myportfolio",
-            "icon": "fa-solid fa-laptop-code"
-        }
-    ]
+    {
+      "title": "Web Development",
+      "description": "HTML5, CSS3, JavaScript",
+      "icon": "devicon-html5-plain"
+    },
+    {
+      "title": "C++",
+      "description": "Object-Oriented Programming and Problem Solving",
+      "icon": "devicon-cplusplus-plain"
+    },
+    {
+      "title": "Java",
+      "description": "Focuses on simplicity and platform independence",
+      "icon": "devicon-java-plain"
+    },
+    {
+      "title": "Power BI",
+      "description": "Interactive Dashboards, Report Generation, Data Modeling and Transformation",
+      "icon": "fa-solid fa-chart-column"
+    },
+    {
+      "title": "SQL",
+      "description": "Proficient in writing SQL queries to retrieve, filter, join, update, and analyze data from relational databases. Experienced with database design, data manipulation, and reporting.",
+      "icon": "devicon-mysql-plain"
+    }
+  ],
+  "projects": [
+    {
+      "title": "BMI Calculator",
+      "description": "Machine Learning BMI Calculator project.",
+      "github": "https://github.com/ar2717084-art/BMI-Calculator",
+      "icon": "fa-solid fa-calculator"
+    },
+    {
+      "title": "AI Chatbot",
+      "description": "AI chatbot web application.",
+      "github": "https://github.com/ar2717084-art/Chatbot-AI",
+      "icon": "fa-solid fa-robot"
+    },
+    {
+      "title": "My Portfolio",
+      "description": "Technologies Used: Python, HTML5, CSS3, JavaScript",
+      "github": "https://github.com/ar2717084-art/Myportfolio",
+      "icon": "fa-solid fa-laptop-code"
+    }
+  ]
 }

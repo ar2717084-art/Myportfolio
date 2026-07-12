@@ -228,45 +228,9 @@
                     <div class="skill-card reveal-card" style="--delay:{{ loop.index0 * 0.08 }}s">
                         <div class="skill-icon-wrap">
                             {% set icon = skill.icon | lower %}
-                            {% if 'python' in icon or 'fa-brands fa-python' in icon %}
-                                <i class="devicon-python-plain colored"></i>
-                            {% elif 'tensorflow' in icon %}
-                                <i class="devicon-tensorflow-original colored"></i>
-                            {% elif 'java' in icon and 'script' not in icon %}
-                                <i class="devicon-java-plain colored"></i>
-                            {% elif 'javascript' in icon or 'js' in icon %}
-                                <i class="devicon-javascript-plain colored"></i>
-                            {% elif 'html' in icon %}
-                                <i class="devicon-html5-plain colored"></i>
-                            {% elif 'css' in icon %}
-                                <i class="devicon-css3-plain colored"></i>
-                            {% elif 'react' in icon %}
-                                <i class="devicon-react-original colored"></i>
-                            {% elif 'flask' in icon %}
-                                <i class="devicon-flask-original colored"></i>
-                            {% elif 'docker' in icon %}
-                                <i class="devicon-docker-plain colored"></i>
-                            {% elif 'git' in icon %}
-                                <i class="devicon-git-plain colored"></i>
-                            {% elif 'mysql' in icon or 'sql' in icon %}
-                                <i class="devicon-mysql-plain colored"></i>
-                            {% elif 'c++' in skill.title | lower or 'cpp' in icon %}
-                                <i class="devicon-cplusplus-plain colored"></i>
-                            {% elif 'c#' in skill.title | lower %}
-                                <i class="devicon-csharp-plain colored"></i>
-                            {% elif 'rust' in icon %}
-                                <i class="devicon-rust-plain colored"></i>
-                            {% elif 'node' in icon %}
-                                <i class="devicon-nodejs-plain colored"></i>
-                            {% elif 'web' in skill.title | lower %}
-                                <i class="devicon-html5-plain colored"></i>
-                            {% elif 'data' in skill.title | lower %}
-                                <i class="fa-solid fa-chart-bar"></i>
-                            {% elif 'machine' in skill.title | lower or 'ml' in skill.title | lower %}
-                                <i class="fa-solid fa-brain"></i>
-                            {% elif 'ai' in skill.title | lower %}
-                                <i class="fa-solid fa-microchip"></i>
-                            {% elif skill.icon and skill.icon | length > 3 and 'fa-' in skill.icon %}
+                            {% if 'devicon' in icon %}
+                                <i class="{{ skill.icon }} colored"></i>
+                            {% elif 'fa-' in icon %}
                                 <i class="{{ skill.icon }}"></i>
                             {% else %}
                                 <i class="fa-solid fa-code"></i>
